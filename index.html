@@ -2,8 +2,17 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Twitch コメントビューワー</title>
+<!-- ホーム画面に追加したとき、アプリのように全画面で開くための設定 -->
+<meta name="theme-color" content="#18181b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Twitchコメント">
+<link rel="manifest" href="twitch-viewer.webmanifest">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAFC0lEQVR42u3doa4TSxzH8b4dngfA8wB4HgCDwmEIjmBwOAQJigSBw2EIjmBwS36iSUPodndnpp2dfv7JN7nhcnvaPZ/b087ZnR6eP5gmaZQODoKAloCWgJaAFtAS0BLQEtAS0AJaAloCWgJaAlpAS0BLQEtAS0ALaAloCWgJaAloAS0BLQEtAS0BLaAloCWgJaAloAW0BLQEtAS0gHYgBLQEtAS0BLSAloDuttePp+nNE/2vHBugO+/d02n6+n6afv2YzMLJscoxy7EDuoNePJymT68groU7xzLHFOgblB+dILeBnWML9BXLM4lpOznGQF+hvOYz15kca6Ab9vktZNeeHHOgG61imNvMnlZBDntZzfjzG6xbTY79XlY/Dt4EmpHeJB48O5uRnqW7B/3hBUy9TL4XQBf2/QtIvUy+F0AXZvoaoAt/vW36mt5/LQ60AdpyneU7oIEGGmiAgAbaAA20ARpooIEGGmigDdBAG6CBNkADDTTQQAMNdO3J+b05af1037f3z+pslZANW3LF9L/7yuXPamyQk/uY+3p623ksrc8fB7pD0D+/XT5r7OWjafr2cf1t51KlJVd25O9subQs9yn37dJZinmMQN8B6LWbp6y5BCxA1+zsmb+7BvXaS6BabMoDdEeg86zVcremLdvU5r9p8T/isdrP1EB3BPrSj+q5K88vve4t+UZfepz52luvuM5jBnpA0KX7tOUN2NxLjZJL/C9t1ZCv3ct+gEB3Arp0O6ugm3ujVvpY596Alu6HUXMbNaA7AV3j/px72VHjm3zuseZr9nT1PNADgT63xltjM8Nzz6K19sIAGujFoGvsKHRueRBooKuucJx27o1by5cc+Zqlt11zpQPoTkCXrhTMrRdvXd9eul5c+jFscys0QO8UdCm6S0tfJRuwXNpQp3TJseYvV4Du6BcrW9+8LfltXslr3SUnFG19lq79yQdAdwR67bkWx/Xnpc9wW77ZSx9j7sPa9ei154oAvcOTk/INXvryIG+m1v64XvMhO2s/BCn3Zemb2zzGFhvFA93p+dB5XXoOx/ETareCCLy5lzf5d1tf1+Y+zX3iax5Ty4++A7rzK1YCKwDytfKMWfME+eDL7eW2U/655rNmbi/3Obedx9DqHGigXYI17AANNNBAAw000AZooA3QQAMNNNBAAw000EAboIE2QAMNNNA3u9LC1JnSK398NLLpanw0cicXd5o6U+Ni47sFPXeltbn+1LgC/e5BtzxZ3ayb0ot1gW5wkafZPjV2iLp70HN7ypnrTa099oC2fGe5bjTQS/euMG2m1v56QK/YFNy0W9ko3Z8a6CtunGLmMZfuqwc01DDfE+gj6mvsQXGvk2O7R8y7BX16Np5n67rPyr2fTTc06NNtu6xVl60xz20vBvQNX4oct8XKUtOxVs/i+dF8+nX21HH7s72+tLgL0K0/X2Rv5zXcY0DDDPSeqn2RAMxADwMaZqCHudAWZqCHAQ0z0MOcpQcz0MOAhhnoYZbsYAZ6GNAwAz3Mkh3MQA8DGmagh1mygxnoYUDDDPQwS3YwAz0MaJiBHmbJDmaghwENM9DDLNnBDPQwoGEGepglO5iBHgY0zEAPs2QHM9DDgIYZ6GGCGWgJaAloCWgJaAEtAS0BLQEtAS2gJaAloCWgJaAFtAS0BLQEtAS0gJaAloCWgJaAFtAS0BLQEtAC2kEQ0BLQEtAS0AJaAlrqrb98jLLnAxZczAAAAABJRU5ErkJggg==">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAE/klEQVR42u3dsY7TQBCA4bwdPQ9AzwPQ8wA0VNfRIDpEQ3cdBRIVEgUdHQ2iQzR0RqNTpChSLnG863h2vpF+6QTJjW8zv7PeXa93r59ME1CVnUYAAQACAAQACAAQACAAQACAAAABAAIABAAIABAAIABAAIAAAAEAAgAEAAgAEAAgAEAAgAAAAQACAAQACAAQACAAQACAAAABAAIABAAIABAAIABAAIAAAAEAAgAEAAgAEAAgAEAAgADA8ALcPZ2mjy+n6fv9NP3+MYkrI9ou2jDaMtqUABvnzbOHD+zfX8XbOqJNo22jjQmwwTP+l7eKdK2Ith7lGyG9AO+e6+bcqnsUbU+AGxe/7s5tu0XZJdgpflFZgl3Wi13Fvy0Jsl4cpxTg5zdFt7WIz4QAK3D/SrFtNeKzIUDn4U5dn213hbINj+6c/UXlb4FUAhjvzzE/QIBOIz8iR2QaEdrp/ojK3aA0AljrkyfisyKAsX9zAgQgAAEIQAACEIAABCAAAQhAAAIQgAAEIAABCEAAAhCAAAQgAAEIQAACEIAABCAAAQhAAAIQgACrChB3M326m6b3Lx5u6oj7W+Pn+LdWd6Md5wh65oi/oUcOAgwkwJ9fDwVy7hjiNfHayjkIMJgAcUacs5NBvHbusVyTY+6ZOo6pdw4CDCbA3MK8pnhGyUGAAQVYsqflpTfpL8kR770kltyEfmkOAgwmQDzsYekxxe+okIMAAwoQj/1psUN1r7P/mjmiLQhQTIBWx/XYVo2tcpyKyN07BwEGFKDl7mWnjqtlEayRo+XFMAE2LkC24rxlDgIMKEDLrsOpM2dMNLXKcWrSquU3WctdtwmQ4Bqg1TbevXPE7+h9LXMuBwEGFKDF/pXnRk9a5Di3J2qL0azW+64SIIEALboo546pRSGskaP1uiACJJkJjtWRvcfOl+SI9/ae07g0BwEGXQx3zUTSnEe0XvsY0bVyWAxXXIAonjln0FhKPHfEZG6OeO01OS5ZCr0kBwEGviHmx+fHF5XF/y1dMxPv30KO+FvdEEOAk2PrXz88POQhiJ9bLxkeJQcB3BMsCEAAQQACCAIQQBCAAAQgAAEIQAACEIAABCAAAQhAAAIQgAAEIAABCEAAAhCAAAQgwO227xP9osV2jQQ4Ipb0ihwRnxUBGhN3O4kcMefONALcaP9K0S8y1VQqAVwH6P+XFkA3SPentACGQw1/lheg1142Ynm0eFgHAQyJGvokgK6Qrg8BbvacW3F5XPuIVgI0ksA3wW3P/JmLP70Argn0+QlwMDrk22Cds37G0Z7hBTicLIvZyF47H1eMaMto02yTXCUFOJZhvzFsnLn29L4oPMyVlf3GuiMWfRkBTm0Pbh0MygrQaz2R4idAClo/EVHxE6D0kKniJ0AqWt5ToPgJUHYNkeInQEpaPBRa8RMgLYofZQVYOgeg+AlQdg5A8ROg7ByA4idA2TkAxU+AsnMAip8AZecAFD8Bys4BKH4ClJ0DUPwEKDsHoPgJUHYOQPEToOwcgOInQNk5AMVPgLJzAIofZQQ4ngNQ/CglwOEcgOJHOQEUP8oKsJ8DUPwoKcB+u0QfOEoKkH0LbxAAIABAAIAAAAEAAgAEAAgAEAAgAEAAgAAAAQACAAQACAAQACAAQAAQACAAQACAAAABAAIABAAIABAAIABAAIAAAAEAAgAEAAgAEAAgAEAAYNv8B1YwJ8Pdh3VlAAAAAElFTkSuQmCC">
 <style>
 :root{
   --bg:#0e0e10; --panel:#18181b; --panel2:#232328; --line:#2f2f35; --text:#efeff1; --muted:#adadb8; --accent:#9147ff;
@@ -13,7 +22,20 @@
 body.light{ --bg:#f4f4f6; --panel:#ffffff; --panel2:#ececf0; --line:#d9d9df; --text:#0e0e10; --muted:#5c5c68; }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--text);font-family:"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;display:flex;flex-direction:column;overflow:hidden;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body.pinch main{touch-action:pan-x pan-y} /* ブラウザのピンチズームを止めて、2本指は文字サイズ変更に使う */
+#toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:#000c;color:#fff;font-size:22px;font-weight:700;padding:10px 18px;border-radius:12px;z-index:40;pointer-events:none;opacity:0;transition:opacity .2s}
+#toast.show{opacity:1}
+/* 配信情報バー */
+#streamInfo{display:none;align-items:center;gap:10px;padding:3px 10px;font-size:12px;color:var(--muted);background:var(--panel);border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden}
+body.has-info #streamInfo{display:flex}
+body.header-hidden #streamInfo, body.obs #streamInfo{display:none}
+#streamInfo .live{color:#fff;background:#e91916;border-radius:4px;padding:0 5px;font-weight:700;font-size:11px}
+#streamInfo .off{background:#555}
+#streamInfo b{color:var(--text)}
+#streamInfo .title{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+#streamInfo .game{color:#bf94ff}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 
@@ -21,7 +43,7 @@ button{cursor:pointer}
 header{display:flex;gap:6px;align-items:center;padding:6px 8px;background:var(--panel);border-bottom:1px solid var(--line)}
 #urlInput{flex:1;min-width:0;padding:7px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg)}
 .iconbtn{padding:7px 10px}
-#showHeader{position:fixed;top:4px;right:4px;z-index:15;display:none;background:#0009;color:#fff;border:1px solid #fff3;border-radius:8px;padding:4px 10px;font-size:14px}
+#showHeader{position:fixed;top:calc(4px + env(safe-area-inset-top));right:calc(4px + env(safe-area-inset-right));z-index:15;display:none;background:#0009;color:#fff;border:1px solid #fff3;border-radius:8px;padding:4px 10px;font-size:14px}
 body.header-hidden header{display:none}
 body.header-hidden #showHeader{display:block}
 body.obs #showHeader{display:none}
@@ -55,8 +77,13 @@ body.layout-events #eventCol{width:100%;border-left:0}
 .newbtn.show{display:block}
 
 /* ---------- chat lines ---------- */
-.msg{padding:3px 10px;font-size:var(--chat-size);line-height:1.45;word-break:break-word;border-left:3px solid transparent}
+.msg{padding:var(--msg-gap,4px) 10px;font-size:var(--chat-size);line-height:1.45;word-break:break-word;border-left:3px solid transparent}
 .msg:hover{background:var(--panel2)}
+/* コメントの区切り：線 / しま模様（交互の背景） */
+body.sep-line .msg.chat, body.sep-line .msg.sys{border-bottom:1px solid var(--line)}
+body.sep-zebra .msg.odd:not(.first):not(.hl):not(.announce){background:#ffffff0b}
+body.light.sep-zebra .msg.odd:not(.first):not(.hl):not(.announce){background:#0000000a}
+body.obs .msg{border-bottom-color:transparent!important;background:none!important}
 .msg .time{color:var(--muted);font-size:.72em;margin-right:6px;font-variant-numeric:tabular-nums}
 .msg .name{font-weight:700;cursor:pointer}
 .msg .name:hover{text-decoration:underline}
@@ -139,8 +166,18 @@ body.obs .empty{display:none}
   .colhead{display:none}
   .status #statusText{display:none}
   .list{padding:2px 0}
-  .msg{padding:2px 8px}
+  .msg{padding-left:8px;padding-right:8px}
   .ev{margin:4px 6px;padding:5px 8px}
+}
+/* ---------- スマホ横向き：コメントとイベントを左右に並べる ---------- */
+@media (orientation:landscape) and (max-width:760px), (orientation:landscape) and (max-height:500px){
+  main{flex-direction:row}
+  #eventCol{width:var(--event-col);height:auto;flex:none;border-top:0;border-left:1px solid var(--line)}
+  body.layout-events #eventCol{width:100%;flex:1;border-left:0}
+  .colhead{display:none}
+  .status #statusText{display:none}
+  header{padding:4px 8px}
+  #urlInput,.btn{padding-top:5px;padding-bottom:5px}
 }
 </style>
 </head>
@@ -154,6 +191,8 @@ body.obs .empty{display:none}
   <button class="btn iconbtn" id="hideHeader" title="この行を隠してコメント欄を広げる">▴</button>
 </header>
 <button id="showHeader" title="上の行を表示">▾</button>
+<div id="streamInfo"></div>
+<div id="toast"></div>
 
 <main>
   <section class="col" id="chatCol">
@@ -203,6 +242,21 @@ body.obs .empty{display:none}
       <option value="obs">透過（OBS用）</option>
     </select>
   </div>
+  <div class="row">配信情報（視聴者数・配信時間・タイトル）を表示 <input type="checkbox" data-key="showStreamInfo"></div>
+  <div class="row">7TV / BTTV / FFZ のエモートを表示 <input type="checkbox" data-key="extEmotes"></div>
+  <div class="row">2本指で文字サイズを変える <input type="checkbox" data-key="pinchZoom"></div>
+  <div class="row">接続中は画面を暗くしない <input type="checkbox" data-key="keepAwake"></div>
+  <div class="btnrow"><button class="btn" id="fullscreenBtn">全画面表示</button></div>
+  <div class="hint">スマホでは、ブラウザのメニューから「ホーム画面に追加」すると、アドレスバーのない全画面のアプリとして開けます。</div>
+  <div class="row">コメントの区切り
+    <select data-key="separator">
+      <option value="line">区切り線</option>
+      <option value="zebra">しま模様（1行おきに背景色）</option>
+      <option value="both">区切り線＋しま模様</option>
+      <option value="none">なし</option>
+    </select>
+  </div>
+  <div class="row">コメント同士の間隔 <input type="range" min="0" max="16" step="1" data-key="msgGap"><span id="gapLabel"></span></div>
   <div class="row">時刻を表示 <input type="checkbox" data-key="showTime"></div>
   <div class="row">バッジ（アイコン）を表示 <input type="checkbox" data-key="showBadges"></div>
   <div class="row">名前の後にログインIDを表示（例: 厚切りハムカツ (hamkatu86)） <input type="checkbox" data-key="showLogin"></div>
@@ -265,6 +319,7 @@ body.obs .empty{display:none}
    ============================================================ */
 const DEFAULTS = {
   chatPt:14, eventPt:13, layout:'split', eventWidth:38, theme:'dark',
+  separator:'both', msgGap:5, showStreamInfo:true, extEmotes:true, pinchZoom:true, keepAwake:true,
   showTime:true, showBadges:true, showLogin:true, useColor:true, showEmotes:true, showReply:true, hideGiftChildren:true,
   maxItems:800, ngUsers:'', ngWords:'', hlWords:'',
   ttsChat:false, ttsEvents:false, ttsName:true, ttsRate:1.3, ttsVol:1, ttsMax:60, sound:true,
@@ -293,6 +348,7 @@ const TYPE_LABEL = Object.fromEntries(TYPES.map(t => [t[0], t[1]]));
 const TYPE_ICON = {sub:'★', gift:'🎁', bits:'💎', follow:'♥', raid:'🚀', points:'◎', other:'ℹ'};
 
 let ngUserSet = new Set(), ngWordList = [], hlRe = null;
+const streamInfo = { loaded:false, live:false, viewers:0, startedAt:null, title:'', game:'', timer:null };
 
 function applySettings(){
   const root = document.documentElement.style;
@@ -308,6 +364,12 @@ function applySettings(){
   if (!S.showBadges) b.classList.add('no-badges');
   if (!S.showLogin) b.classList.add('no-login');
   if (S.headerHidden) b.classList.add('header-hidden');
+  if (S.showStreamInfo && streamInfo.loaded) b.classList.add('has-info');
+  if (S.pinchZoom) b.classList.add('pinch');
+  if (S.separator === 'line' || S.separator === 'both') b.classList.add('sep-line');
+  if (S.separator === 'zebra' || S.separator === 'both') b.classList.add('sep-zebra');
+  root.setProperty('--msg-gap', clamp(+S.msgGap, 0, 16) + 'px');
+  $('gapLabel').textContent = S.msgGap + 'px';
   if (!S.showReply) b.classList.add('no-reply');
   if (S.hideGiftChildren) b.classList.add('hide-gift-children');
   S.hidden.forEach(t => b.classList.add('hide-' + t));
@@ -337,6 +399,9 @@ document.querySelectorAll('[data-key]').forEach(el => {
     if (k === 'layout' && S.layout !== prevLayout) { prevLayout = S.layout; rerenderAll(); }
     if (k === 'chatPt' || k === 'eventPt') { stickAll(); }
     if (k === 'token') { checkToken(); }
+    if (k === 'keepAwake') { updateWakeLock(); }
+    if (k === 'extEmotes' || k === 'showEmotes') { refreshMessages(); }
+    if (k === 'showStreamInfo') { renderStreamInfo(); }
   });
 });
 
@@ -458,15 +523,63 @@ function renderText(parent, text, emotes){
       img.src = `https://static-cdn.jtvnw.net/emoticons/v2/${s.e}/default/dark/2.0`;
       parent.appendChild(img); continue;
     }
-    const re = /(https?:\/\/[^\s]+)|(@[A-Za-z0-9_]{2,25})/g; let last = 0, m;
-    while ((m = re.exec(s.t))) {
-      if (m.index > last) parent.append(s.t.slice(last, m.index));
-      if (m[1]) { const a = document.createElement('a'); a.href = m[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = m[1]; parent.appendChild(a); }
-      else { const sp = document.createElement('span'); sp.className = 'mention'; sp.textContent = m[2]; parent.appendChild(sp); }
-      last = re.lastIndex;
+    // 空白で区切った単語ごとに、7TV/BTTV/FFZエモート → URL → @メンション の順に判定
+    for (const tok of s.t.split(/(\s+)/)) {
+      if (!tok) continue;
+      const ext = S.showEmotes && S.extEmotes && extEmote(tok);
+      if (ext) {
+        const img = document.createElement('img');
+        img.className = 'emote'; img.alt = tok; img.title = `${tok}（${ext.src}）`; img.loading = 'lazy'; img.src = ext.url;
+        parent.appendChild(img); continue;
+      }
+      const re = /(https?:\/\/[^\s]+)|(@[A-Za-z0-9_]{2,25})/g; let last = 0, m;
+      while ((m = re.exec(tok))) {
+        if (m.index > last) parent.append(tok.slice(last, m.index));
+        if (m[1]) { const a = document.createElement('a'); a.href = m[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = m[1]; parent.appendChild(a); }
+        else { const sp = document.createElement('span'); sp.className = 'mention'; sp.textContent = m[2]; parent.appendChild(sp); }
+        last = re.lastIndex;
+      }
+      if (last < tok.length) parent.append(tok.slice(last));
     }
-    if (last < s.t.length) parent.append(s.t.slice(last));
   }
+}
+
+/* ---------- 7TV / BTTV / FFZ エモート（ログイン不要の公開API） ---------- */
+const extEmotes = { global: new Map(), channel: new Map() }; // 名前 -> {url, src}
+function extEmote(word){ return extEmotes.channel.get(word) || extEmotes.global.get(word); }
+const getJson = url => fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
+function add7tv(map, list){ for (const e of list || []) { const h = e.data && e.data.host; if (h) map.set(e.name, { url: 'https:' + h.url + '/2x.webp', src: '7TV' }); } }
+function addBttv(map, list){ for (const e of list || []) map.set(e.code, { url: `https://cdn.betterttv.net/emote/${e.id}/2x`, src: 'BTTV' }); }
+function addFfz(map, list){ for (const e of list || []) map.set(e.code, { url: e.images['2x'] || e.images['1x'], src: 'FFZ' }); }
+async function loadGlobalExtEmotes(){
+  const [ffz, bttv, stv] = await Promise.all([
+    getJson('https://api.betterttv.net/3/cached/frankerfacez/emotes/global'),
+    getJson('https://api.betterttv.net/3/cached/emotes/global'),
+    getJson('https://7tv.io/v3/emote-sets/global')]);
+  // 後から入れたものが優先：FFZ < BTTV < 7TV
+  addFfz(extEmotes.global, ffz); addBttv(extEmotes.global, bttv); add7tv(extEmotes.global, stv && stv.emotes);
+  if (extEmotes.global.size) refreshMessages();
+}
+async function loadChannelExtEmotes(roomId, login){
+  const [ffz, bttv, stv] = await Promise.all([
+    getJson('https://api.betterttv.net/3/cached/frankerfacez/users/twitch/' + roomId),
+    getJson('https://api.betterttv.net/3/cached/users/twitch/' + roomId),
+    getJson('https://7tv.io/v3/users/twitch/' + roomId)]);
+  if (login !== channel) return;
+  extEmotes.channel.clear();
+  addFfz(extEmotes.channel, ffz);
+  if (bttv) { addBttv(extEmotes.channel, bttv.channelEmotes); addBttv(extEmotes.channel, bttv.sharedEmotes); }
+  add7tv(extEmotes.channel, stv && stv.emote_set && stv.emote_set.emotes);
+  if (extEmotes.channel.size) { refreshMessages(); addSys(`拡張エモートを読み込みました（${extEmotes.channel.size}個）`); }
+}
+// 表示済みのコメント・イベントを作り直す（エモート読み込み後や設定変更時）
+function refreshMessages(){
+  for (const it of items) {
+    if (!it.el || it.kind === 'sys') continue;
+    const n = it.kind === 'event' ? eventEl(it) : chatEl(it);
+    it.el.replaceWith(n); it.el = n;
+  }
+  stickAll();
 }
 const BADGE_TEXT = {broadcaster:'配信者', moderator:'MOD', vip:'VIP', subscriber:'SUB', founder:'創設', partner:'✓', staff:'STAFF'};
 /* ---------- バッジ画像 ----------
@@ -544,7 +657,8 @@ function nameEl(item, tag = 'span'){
 function chatEl(item){
   const d = document.createElement('div');
   if (item.kind === 'sys') { d.className = 'msg sys'; d.textContent = item.text; return d; }
-  d.className = 'msg chat' + (item.first ? ' first' : '') + (item.hl ? ' hl' : '') + (item.action ? ' action' : '') + (item.announce ? ' announce' : '') + (item.deleted ? ' deleted' : '');
+  // しま模様は受信順で固定（古い行が消えても色が入れ替わらない）
+  d.className = 'msg chat' + (item.seq % 2 ? ' odd' : '') + (item.first ? ' first' : '') + (item.hl ? ' hl' : '') + (item.action ? ' action' : '') + (item.announce ? ' announce' : '') + (item.deleted ? ' deleted' : '');
   if (item.reply) { const r = document.createElement('div'); r.className = 'reply'; r.textContent = `↪ @${item.reply.name}: ${item.reply.body}`; d.appendChild(r); }
   const t = document.createElement('span'); t.className = 'time'; t.textContent = fmtTime(item.ts); d.appendChild(t);
   d.appendChild(badgesEl(item.badges, item.badgeInfo));
@@ -585,6 +699,60 @@ function statsTick(){
   $('stMsgs').textContent = stats.msgs.toLocaleString(); $('stRate').textContent = stats.recent.length;
   $('stUsers').textContent = stats.users.size.toLocaleString(); $('stSubs').textContent = stats.subs;
   $('stGifts').textContent = stats.gifts; $('stBits').textContent = stats.bits.toLocaleString();
+  const up = $('siUptime'); if (up && streamInfo.live && streamInfo.startedAt) up.textContent = fmtUptime(Date.now() - streamInfo.startedAt);
+}
+function fmtUptime(ms){
+  const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;
+  return `${h}:${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+}
+
+/* ============================================================
+   配信情報（視聴者数・配信時間・タイトル）
+   トークンあり → Twitch公式API / なし → api.ivr.fi
+   ============================================================ */
+async function loadStreamInfo(login){
+  let st = null;
+  try {
+    const h = helixHeaders();
+    if (h) {
+      const j = await (await fetch('https://api.twitch.tv/helix/streams?user_login=' + encodeURIComponent(login), { headers: h })).json();
+      const d = j.data && j.data[0];
+      st = { live: !!d, viewers: d ? d.viewer_count : 0, startedAt: d ? Date.parse(d.started_at) : null, title: d ? d.title : '', game: d ? d.game_name : '' };
+    } else {
+      const j = await (await fetch('https://api.ivr.fi/v2/twitch/user?login=' + encodeURIComponent(login))).json();
+      const u = j && j[0], d = u && u.stream;
+      st = { live: !!d, viewers: d ? d.viewersCount : 0, startedAt: d ? Date.parse(d.createdAt) : null,
+             title: d ? d.title : (u && u.lastBroadcast && u.lastBroadcast.title) || '', game: d && d.game ? d.game.displayName : '' };
+    }
+  } catch { return; }
+  if (login !== channel) return;
+  Object.assign(streamInfo, st, { loaded: true });
+  renderStreamInfo();
+}
+function renderStreamInfo(){
+  const el = $('streamInfo');
+  document.body.classList.toggle('has-info', !!(S.showStreamInfo && streamInfo.loaded));
+  if (!streamInfo.loaded) return;
+  el.textContent = '';
+  const tag = document.createElement('span');
+  tag.className = 'live' + (streamInfo.live ? '' : ' off'); tag.textContent = streamInfo.live ? 'LIVE' : 'オフライン';
+  el.appendChild(tag);
+  if (streamInfo.live) {
+    const v = document.createElement('span'); v.innerHTML = '👁 <b></b>'; v.querySelector('b').textContent = streamInfo.viewers.toLocaleString(); v.title = '視聴者数';
+    const u = document.createElement('span'); u.innerHTML = '⏱ <b id="siUptime"></b>'; u.title = '配信時間';
+    u.querySelector('b').textContent = streamInfo.startedAt ? fmtUptime(Date.now() - streamInfo.startedAt) : '-';
+    el.append(v, u);
+  }
+  if (streamInfo.game) { const g = document.createElement('span'); g.className = 'game'; g.textContent = streamInfo.game; el.appendChild(g); }
+  const t = document.createElement('span'); t.className = 'title'; t.textContent = streamInfo.title; t.title = streamInfo.title; el.appendChild(t);
+}
+function startStreamInfo(login){
+  stopStreamInfo();
+  loadStreamInfo(login);
+  streamInfo.timer = setInterval(() => loadStreamInfo(login), 60000);
+}
+function stopStreamInfo(){
+  clearInterval(streamInfo.timer); streamInfo.timer = null; streamInfo.loaded = false; renderStreamInfo();
 }
 setInterval(statsTick, 1000);
 function resetStats(){ stats.msgs = 0; stats.users.clear(); stats.subs = stats.gifts = stats.bits = 0; stats.recent = []; statsTick(); }
@@ -605,7 +773,7 @@ function setStatus(state, text){ $('dot').className = 'dot ' + state; $('statusT
 
 function connect(ch){
   disconnect(true);
-  if (ch !== channel) badgeImg.channel.clear();
+  if (ch !== channel) { badgeImg.channel.clear(); extEmotes.channel.clear(); }
   channel = ch; wantConnected = true; retry = 0;
   S.lastChannel = ch; save();
   history.replaceState(null, '', location.pathname + '?' + new URLSearchParams({...Object.fromEntries(params), channel: ch}));
@@ -614,6 +782,8 @@ function connect(ch){
   $('connectBtn').textContent = '切断';
   openSocket();
   startFollow(ch);
+  startStreamInfo(ch);
+  updateWakeLock();
 }
 function openSocket(){
   setStatus('wait', '接続中…');
@@ -641,6 +811,8 @@ function disconnect(silent){
   wantConnected = false; clearTimeout(reconnectTimer); clearTimeout(joinTimer);
   if (ws) { const w = ws; ws = null; try { w.close(); } catch {} }
   stopFollow();
+  stopStreamInfo();
+  updateWakeLock();
   $('connectBtn').textContent = '接続';
   if (!silent) { setStatus('', '未接続'); addSys('切断しました'); }
 }
@@ -668,7 +840,8 @@ function handleLine(raw){
     case 'RECONNECT': ws && ws.close(); break;
     case 'ROOMSTATE':
       if (m.tags['room-id'] && joinTimer) { clearTimeout(joinTimer); joinTimer = null; retry = 0; setStatus('on', `#${channel} 接続中`); addSys(`#${channel} に接続しました`);
-        if (!badgeImg.channel.size) loadChannelBadges(channel, m.tags['room-id']); }
+        if (!badgeImg.channel.size) loadChannelBadges(channel, m.tags['room-id']);
+        if (!extEmotes.channel.size) loadChannelExtEmotes(m.tags['room-id'], channel); }
       break;
     case 'NOTICE': addSys('[Twitch] ' + (m.trailing || '')); break;
     case 'PRIVMSG': onPrivmsg(m); break;
@@ -844,6 +1017,7 @@ function stopFollow(){ esStop = true; if (es) { const s = es; es = null; try { s
    ============================================================ */
 function stripEmotes(text, emotes){
   return buildSegments(text || '', emotes).filter(s => !s.e).map(s => s.t).join('')
+    .split(/\s+/).filter(w => !extEmote(w)).join(' ')
     .replace(/https?:\/\/\S+/g, 'URL').replace(/\s+/g, ' ').trim();
 }
 function speak(text, priority){
@@ -1031,11 +1205,72 @@ $('demoBtn').onclick = () => {
 };
 
 /* ============================================================
+   スマホ向け：画面スリープ防止・復帰時の再接続・全画面・ピンチで文字サイズ
+   ============================================================ */
+let wakeLock = null;
+async function updateWakeLock(){
+  try {
+    const want = S.keepAwake && wantConnected && document.visibilityState === 'visible' && 'wakeLock' in navigator;
+    if (want && !wakeLock) {
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => { wakeLock = null; });
+    } else if (!want && wakeLock) { const w = wakeLock; wakeLock = null; await w.release(); }
+  } catch { wakeLock = null; }
+}
+document.addEventListener('visibilitychange', () => {
+  updateWakeLock(); // 画面を戻した時にスリープ防止をかけ直す
+  // スマホはアプリを切り替えると接続が切られることが多いので、戻ったらすぐ再接続
+  if (document.visibilityState === 'visible' && wantConnected && (!ws || ws.readyState > 1)) {
+    clearTimeout(reconnectTimer); retry = 0; openSocket();
+  }
+});
+
+const fsEl = document.documentElement;
+if (!(fsEl.requestFullscreen || fsEl.webkitRequestFullscreen)) $('fullscreenBtn').style.display = 'none'; // iPhoneは非対応
+$('fullscreenBtn').onclick = () => {
+  $('drawer').classList.remove('open');
+  if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  else (fsEl.requestFullscreen || fsEl.webkitRequestFullscreen).call(fsEl);
+};
+document.addEventListener('fullscreenchange', () => { $('fullscreenBtn').textContent = document.fullscreenElement ? '全画面を終了' : '全画面表示'; stickAll(); });
+
+let toastTimer = null;
+function toast(text){
+  const t = $('toast'); t.textContent = text; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 700);
+}
+// 2本指のピンチで文字サイズ（指を置いた側の欄：コメント or イベント）を変える
+let pinch = null;
+const touchDist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+const mainEl = document.querySelector('main');
+mainEl.addEventListener('touchstart', e => {
+  if (!S.pinchZoom || e.touches.length !== 2) return;
+  const key = (S.layout !== 'combined' && e.target.closest('#eventCol')) ? 'eventPt' : 'chatPt';
+  pinch = { key, d: touchDist(e.touches) || 1, start: +S[key] };
+}, { passive: true });
+mainEl.addEventListener('touchmove', e => {
+  if (!pinch || e.touches.length !== 2) return;
+  e.preventDefault();
+  const v = Math.round(clamp(pinch.start * touchDist(e.touches) / pinch.d, 6, 72));
+  if (v !== S[pinch.key]) {
+    S[pinch.key] = v;
+    document.documentElement.style.setProperty(pinch.key === 'chatPt' ? '--chat-size' : '--event-size', v + 'pt');
+    toast(`${pinch.key === 'chatPt' ? 'コメント' : 'イベント'} ${v}pt`);
+    stickAll();
+  }
+}, { passive: false });
+mainEl.addEventListener('touchend', e => {
+  if (pinch && e.touches.length < 2) { pinch = null; save(); applySettings(); stickAll(); }
+});
+document.addEventListener('gesturestart', e => { if (S.pinchZoom) e.preventDefault(); }); // iPhoneの画面拡大を止める
+
+/* ============================================================
    起動
    ============================================================ */
 applySettings();
 statsTick();
 loadGlobalBadges();
+loadGlobalExtEmotes();
 const oauthReturn = takeTokenFromHash();
 applySettings();
 checkToken();
