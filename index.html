@@ -18,9 +18,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 
 /* ---------- header ---------- */
-header{display:flex;gap:8px;align-items:center;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
-.logo{font-weight:700;color:var(--accent);white-space:nowrap}
-#urlInput{flex:1;min-width:220px;padding:7px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg)}
+header{display:flex;gap:6px;align-items:center;padding:6px 8px;background:var(--panel);border-bottom:1px solid var(--line)}
+#urlInput{flex:1;min-width:0;padding:7px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg)}
+.iconbtn{padding:7px 10px}
+#showHeader{position:fixed;top:4px;right:4px;z-index:15;display:none;background:#0009;color:#fff;border:1px solid #fff3;border-radius:8px;padding:4px 10px;font-size:14px}
+body.header-hidden header{display:none}
+body.header-hidden #showHeader{display:block}
+body.obs #showHeader{display:none}
 .btn{padding:7px 12px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);white-space:nowrap}
 .btn:hover{border-color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -28,15 +32,14 @@ header{display:flex;gap:8px;align-items:center;padding:8px 10px;background:var(-
 .dot{width:9px;height:9px;border-radius:50%;background:#666}
 .dot.on{background:#2ecc71}.dot.wait{background:#f1c40f}.dot.err{background:#e74c3c}
 
-.toolbar{display:flex;gap:6px;align-items:center;padding:6px 10px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap;font-size:12px}
 .chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 10px;font-size:12px;display:flex;align-items:center;gap:5px}
 .chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .chip.off{opacity:.4;text-decoration:line-through}
-#chips{display:flex;gap:4px;flex-wrap:wrap}
-.stats{margin-left:auto;display:flex;gap:12px;color:var(--muted);flex-wrap:wrap}
-.stats b{color:var(--text);font-weight:600}
-.ptbox{display:flex;align-items:center;gap:4px;color:var(--muted)}
-.ptbox input{width:52px;padding:2px 4px;border-radius:4px;border:1px solid var(--line);background:var(--bg)}
+#chips{display:flex;gap:6px;flex-wrap:wrap}
+#chips .chip{padding:6px 12px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:12px;color:var(--muted)}
+.stats span{background:var(--panel2);border-radius:6px;padding:6px 8px;display:flex;flex-direction:column}
+.stats b{color:var(--text);font-weight:700;font-size:16px}
 
 /* ---------- columns ---------- */
 main{flex:1;display:flex;min-height:0}
@@ -119,7 +122,7 @@ textarea{width:100%;min-height:54px;padding:6px;border-radius:5px;border:1px sol
 
 /* ---------- OBS / transparent ---------- */
 body.obs{background:transparent}
-body.obs header, body.obs .toolbar, body.obs .colhead{display:none}
+body.obs header, body.obs .colhead{display:none}
 body.obs .list{overflow:hidden}
 body.obs #eventCol{border-left:0}
 body.obs .msg{text-shadow:0 0 3px #000,0 0 3px #000,1px 1px 2px #000;color:#fff}
@@ -132,34 +135,25 @@ body.obs .empty{display:none}
   main{flex-direction:column}
   #eventCol{width:auto;height:var(--event-col);flex:none;border-left:0;border-top:1px solid var(--line)}
   body.layout-events #eventCol{height:auto;flex:1}
-  .stats{margin-left:0}
+  /* スマホではコメント欄を最大化：見出し行を消し、余白を詰める */
+  .colhead{display:none}
+  .status #statusText{display:none}
+  .list{padding:2px 0}
+  .msg{padding:2px 8px}
+  .ev{margin:4px 6px;padding:5px 8px}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <span class="logo">▶ Twitch Comment Viewer</span>
-  <input id="urlInput" placeholder="配信URL または チャンネル名（例: https://www.twitch.tv/xxxx）" autocomplete="off">
+  <input id="urlInput" placeholder="配信URL または チャンネル名" autocomplete="off" enterkeyhint="go">
   <button class="btn primary" id="connectBtn">接続</button>
-  <span class="status"><span class="dot" id="dot"></span><span id="statusText">未接続</span></span>
-  <button class="btn" id="demoBtn" title="ダミーのコメント・イベントを流して見た目を確認">デモ</button>
-  <button class="btn" id="settingsBtn">⚙ 設定</button>
+  <span class="status" id="statusBox"><span class="dot" id="dot"></span><span id="statusText">未接続</span></span>
+  <button class="btn iconbtn" id="settingsBtn" title="設定">⚙</button>
+  <button class="btn iconbtn" id="hideHeader" title="この行を隠してコメント欄を広げる">▴</button>
 </header>
-
-<div class="toolbar">
-  <span class="ptbox">コメント <input type="number" min="6" max="72" step="1" data-key="chatPt"> pt</span>
-  <span class="ptbox">イベント <input type="number" min="6" max="72" step="1" data-key="eventPt"> pt</span>
-  <span id="chips"></span>
-  <div class="stats">
-    <span>コメント <b id="stMsgs">0</b></span>
-    <span>毎分 <b id="stRate">0</b></span>
-    <span>発言者 <b id="stUsers">0</b></span>
-    <span>サブ <b id="stSubs">0</b></span>
-    <span>ギフト <b id="stGifts">0</b></span>
-    <span>ビッツ <b id="stBits">0</b></span>
-  </div>
-</div>
+<button id="showHeader" title="上の行を表示">▾</button>
 
 <main>
   <section class="col" id="chatCol">
@@ -177,6 +171,19 @@ body.obs .empty{display:none}
 <aside id="drawer">
   <h2>設定 <button class="btn" id="closeDrawer">✕</button></h2>
 
+  <h3>表示する種類（タップで切り替え）</h3>
+  <div id="chips"></div>
+
+  <h3>統計</h3>
+  <div class="stats">
+    <span>コメント<b id="stMsgs">0</b></span>
+    <span>毎分<b id="stRate">0</b></span>
+    <span>発言者<b id="stUsers">0</b></span>
+    <span>サブ<b id="stSubs">0</b></span>
+    <span>ギフト<b id="stGifts">0</b></span>
+    <span>ビッツ<b id="stBits">0</b></span>
+  </div>
+
   <h3>表示</h3>
   <div class="row">コメント文字サイズ <input type="range" min="6" max="72" data-key="chatPt"><input type="number" min="6" max="72" data-key="chatPt"> pt</div>
   <div class="row">イベント文字サイズ <input type="range" min="6" max="72" data-key="eventPt"><input type="number" min="6" max="72" data-key="eventPt"> pt</div>
@@ -188,7 +195,7 @@ body.obs .empty{display:none}
       <option value="events">イベントのみ</option>
     </select>
   </div>
-  <div class="row">イベント列の幅 <input type="range" min="20" max="70" data-key="eventWidth"><span id="ewLabel"></span></div>
+  <div class="row">イベント欄の大きさ（スマホでは高さ） <input type="range" min="15" max="70" data-key="eventWidth"><span id="ewLabel"></span></div>
   <div class="row">テーマ
     <select data-key="theme">
       <option value="dark">ダーク</option>
@@ -240,6 +247,7 @@ body.obs .empty{display:none}
 
   <h3>その他</h3>
   <div class="btnrow">
+    <button class="btn" id="demoBtn" title="ダミーのコメント・イベントを流して見た目を確認">デモ表示</button>
     <button class="btn" id="copyObs">OBS用URLをコピー</button>
     <button class="btn" id="exportLog">ログを保存（.txt）</button>
     <button class="btn" id="exportCsv">CSVで保存</button>
@@ -260,7 +268,7 @@ const DEFAULTS = {
   showTime:true, showBadges:true, showLogin:true, useColor:true, showEmotes:true, showReply:true, hideGiftChildren:true,
   maxItems:800, ngUsers:'', ngWords:'', hlWords:'',
   ttsChat:false, ttsEvents:false, ttsName:true, ttsRate:1.3, ttsVol:1, ttsMax:60, sound:true,
-  clientId:'', token:'', lastChannel:'',
+  clientId:'', token:'', lastChannel:'', headerHidden:false,
   hidden:[] // 非表示タイプ
 };
 let S = Object.assign({}, DEFAULTS, safeJson(localStorage.getItem('tcv-settings')));
@@ -290,7 +298,7 @@ function applySettings(){
   const root = document.documentElement.style;
   root.setProperty('--chat-size', clamp(+S.chatPt, 6, 72) + 'pt');
   root.setProperty('--event-size', clamp(+S.eventPt, 6, 72) + 'pt');
-  root.setProperty('--event-col', clamp(+S.eventWidth, 20, 70) + '%');
+  root.setProperty('--event-col', clamp(+S.eventWidth, 15, 70) + '%');
   const b = document.body;
   b.className = '';
   b.classList.add('layout-' + S.layout);
@@ -299,6 +307,7 @@ function applySettings(){
   if (!S.showTime) b.classList.add('no-time');
   if (!S.showBadges) b.classList.add('no-badges');
   if (!S.showLogin) b.classList.add('no-login');
+  if (S.headerHidden) b.classList.add('header-hidden');
   if (!S.showReply) b.classList.add('no-reply');
   if (S.hideGiftChildren) b.classList.add('hide-gift-children');
   S.hidden.forEach(t => b.classList.add('hide-' + t));
@@ -592,7 +601,7 @@ function parseChannel(input){
   const m2 = input.replace(/^#/, '').match(/^[A-Za-z0-9_]{2,25}$/);
   return m2 ? m2[0].toLowerCase() : null;
 }
-function setStatus(state, text){ $('dot').className = 'dot ' + state; $('statusText').textContent = text; }
+function setStatus(state, text){ $('dot').className = 'dot ' + state; $('statusText').textContent = text; $('statusBox').title = text; }
 
 function connect(ch){
   disconnect(true);
@@ -893,6 +902,8 @@ $('connectBtn').onclick = () => {
 };
 $('urlInput').addEventListener('keydown', e => { if (e.key === 'Enter') { if (wantConnected) disconnect(true); $('connectBtn').click(); } });
 $('settingsBtn').onclick = () => $('drawer').classList.toggle('open');
+$('hideHeader').onclick = () => { S.headerHidden = true; save(); applySettings(); stickAll(); };
+$('showHeader').onclick = () => { S.headerHidden = false; save(); applySettings(); stickAll(); };
 $('closeDrawer').onclick = () => $('drawer').classList.remove('open');
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('drawer').classList.remove('open'); $('modal').classList.remove('open'); } });
 $('addBots').onclick = () => {
@@ -985,6 +996,7 @@ $('clearAll').onclick = clearAll;
    デモ（実際のIRC行を流して表示確認）
    ============================================================ */
 $('demoBtn').onclick = () => {
+  $('drawer').classList.remove('open');
   const P = (tags, user, cmd, text) => `@${tags} :${user}!${user}@${user}.tmi.twitch.tv ${cmd} #demo${text != null ? ' :' + text : ''}`;
   const lines = [
     P('badges=broadcaster/1;color=#FF4500;display-name=デモ配信者;emotes=;id=d1;tmi-sent-ts=' + Date.now(), 'demo_streamer', 'PRIVMSG', 'こんばんは！配信はじめます〜'),
